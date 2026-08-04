@@ -1,6 +1,7 @@
 import {test, expect , type Page} from '@playwright/test';
 import { LoginPage } from '../pages/LoginPage';
 import { loginAs, logout } from '../helpers/auth';
+import { BasePage } from '../pages/BasePage';
 
 
 
@@ -38,16 +39,18 @@ const SELECTORS = {
 
 test.describe('Positive Scenarios', ()=>{
     let loginPage:LoginPage;
+    let basePage:BasePage;
 
     test.beforeEach(async({page})=>{
         loginPage = new LoginPage(page);
+        basePage = new BasePage(page);
         await loginPage.open();
     });
 
 
     test('P-01| Login page loads correctly' , async({page})=>{
         
-        await loginPage.expectWeAreOnCorrectPage("/login", "Welcome, Please Sign In!");
+        await basePage.expectWeAreOnCorrectPage( "Welcome, Please Sign In!", "/login", "Demo Web Shop. Login");
 //"Welcome, Please Sign In!"
     });
 
@@ -79,7 +82,7 @@ test.describe('Positive Scenarios', ()=>{
         await page.getByRole("link", {name:'Forgot password?'}).click();
         //await expect(page).toHaveURL("https://demowebshop.tricentis.com/passwordrecovery");
        // await expect(page.getByRole("heading",{name:"Password recovery"})).toBeVisible();
-        await loginPage.expectWeAreOnCorrectPage("/passwordrecovery", "Password recovery");
+        await basePage.expectWeAreOnCorrectPage("Password recovery", "/passwordrecovery", "Demo Web Shop. Password Recovery");
         
     });
 
@@ -161,17 +164,24 @@ test.describe('Positive Scenarios', ()=>{
 });
 
 
-test.describe('Negative Scenatios', ()=>{
+test.describe('Negative Scenarios', ()=>{
+    let loginPage:LoginPage;
 
      test.beforeEach(async({page})=>{
-        await page.goto(LOGIN_URL);
+         loginPage = new LoginPage(page);
+        await loginPage.open();
     });
 
     
     test('N-01 | Sending Empty form - should show validation error', async({page})=>{
-        await loginAs(page, "","");
-        await expect(page.locator(SELECTORS.validationError)).toContainText("No customer account found");
+        await test.step("Click on Login without any data", async()=>{
+            await loginAs(page, "","");
+        });
 
+         await test.step("Expect we stay on Login and display error message", async()=>{
+            await loginPage.expectInvalidLogin("No customer account found");
+        });
+        
     });
 
 
@@ -182,8 +192,7 @@ test.describe('Negative Scenatios', ()=>{
         });
 
         await test.step("Expect URL and Error",async()=>{
-            await expect(page.locator(SELECTORS.validationError)).toContainText("The credentials provided are incorrect");
-            await expect(page).toHaveURL(LOGIN_URL);
+            await loginPage.expectInvalidLogin("The credentials provided are incorrect");
         });
 
     });
@@ -196,8 +205,7 @@ test.describe('Negative Scenatios', ()=>{
         });
 
         await test.step("Expect URL and Error", async()=>{
-            await expect(page.locator(SELECTORS.validationError)).toContainText('Login was unsuccessful. Please correct the errors and try again.');
-            await expect(page).toHaveURL(LOGIN_URL);
+            await loginPage.expectInvalidLogin('Login was unsuccessful. Please correct the errors and try again.');
         });
        
     });
@@ -211,8 +219,7 @@ test.describe('Negative Scenatios', ()=>{
         });
 
         await test.step("Expect URL and Error", async()=>{
-             await expect(page.locator(SELECTORS.validationError)).toContainText("No customer account found");
-             await expect(page).toHaveURL(LOGIN_URL);
+             await loginPage.expectInvalidLogin("No customer account found");
         });
         
     });
@@ -225,8 +232,7 @@ test.describe('Negative Scenatios', ()=>{
         });
 
         await test.step("Expect URL and Error", async()=>{
-            await expect(page.locator(SELECTORS.validationError)).toContainText("The credentials provided are incorrect");
-            await expect(page).toHaveURL(LOGIN_URL);
+            await loginPage.expectInvalidLogin("The credentials provided are incorrect");
         });  
         
     });
@@ -238,8 +244,7 @@ test.describe('Negative Scenatios', ()=>{
         });
 
         await test.step("Expect URL and Error", async()=>{
-            await expect(page.locator(SELECTORS.validationError)).toContainText('Login was unsuccessful');
-            await expect(page).toHaveURL(LOGIN_URL);
+            await loginPage.expectInvalidLogin('Login was unsuccessful');
         });
 
     });
@@ -252,8 +257,7 @@ test.describe('Negative Scenatios', ()=>{
         });
 
         await test.step("Expect URL and Error", async()=>{
-            await expect(page.locator(SELECTORS.emailValidationError)).toContainText("Please enter a valid email address.");
-            await expect(page).toHaveURL(LOGIN_URL);
+            await loginPage.expectInvalidEmail("Please enter a valid email address");
         });
 
     });
@@ -266,8 +270,7 @@ test.describe('Negative Scenatios', ()=>{
         });
 
         await test.step("Expect URL and Error", async()=>{
-            await expect(page.locator(SELECTORS.emailValidationError)).toContainText("Please enter a valid email address.");
-            await expect(page).toHaveURL(LOGIN_URL);
+            await loginPage.expectInvalidEmail("Please enter a valid email address");
         });
 
     });
@@ -279,8 +282,7 @@ test.describe('Negative Scenatios', ()=>{
         });
 
         await test.step("Expect URL and Error", async()=>{
-            await expect(page.locator(SELECTORS.validationError)).toContainText("The credentials provided are incorrect");
-            await expect(page).toHaveURL(LOGIN_URL);
+            await loginPage.expectInvalidLogin("The credentials provided are incorrect");
         });
 
     });
@@ -294,9 +296,7 @@ test.describe('Negative Scenatios', ()=>{
         });
 
         await test.step("expect login is successful", async()=>{
-             await expect(page).toHaveURL(BASE_URL);
-        await expect(page.locator(SELECTORS.header)).toContainText('anitestingss@gmail.com');
-        await expect(page.locator(SELECTORS.header)).toContainText("Log out");
+             await loginPage.expectLoginIsSuccessful();
         });
   
     });
@@ -309,7 +309,7 @@ test.describe('Negative Scenatios', ()=>{
     });
 
 
-    test('N--012 | After logging out authorized users dont have access to customer page', async({page})=>{
+    test('N-012 | After logging out authorized users dont have access to customer page', async({page})=>{
 
         await test.step("Successful login", async()=>{
              await loginAs(page, VALID_USER.email, VALID_USER.password);

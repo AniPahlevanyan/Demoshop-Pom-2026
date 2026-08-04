@@ -1,6 +1,8 @@
 
 import {test, expect} from '@playwright/test';
 import { HomePage } from '../pages/HomePage';
+import { BasePage } from '../pages/BasePage';
+
 const Base_URL = "https://demowebshop.tricentis.com";
 const SELECTORS = {
     topMenu: '.header-menu > .top-menu',
@@ -10,9 +12,11 @@ const SELECTORS = {
 
 test.describe('Menu Positive Scenarios', ()=>{
   let homePage:HomePage;
+  let basePage:BasePage;
 
     test.beforeEach( async({page})=>{
       homePage = new HomePage(page);
+      basePage = new BasePage(page);
         await homePage.open();
         });
 
@@ -26,7 +30,7 @@ test.describe('Menu Positive Scenarios', ()=>{
             await homePage.clickOnTopMenuItem("Books");
         });
         await test.step("Expect Heading, Url, Title ", async()=>{
-            await homePage.expectWeAreOnCorrectPage("Books","/books","Demo Web Shop. Books");
+            await basePage.expectWeAreOnCorrectPage("Books","/books","Demo Web Shop. Books");
         });
  
     });
@@ -39,7 +43,7 @@ test.describe('Menu Positive Scenarios', ()=>{
         });
 
         await test.step("Expect Heading, Url, Title",async()=>{
-            await homePage.expectWeAreOnCorrectPage("Computers", "/computers", "Demo Web Shop. Computers")
+            await basePage.expectWeAreOnCorrectPage("Computers", "/computers", "Demo Web Shop. Computers")
         });   
     });
 
@@ -51,7 +55,7 @@ test.describe('Menu Positive Scenarios', ()=>{
         });
 
        await test.step("Expect Heading, Url, Title", async()=>{
-            await homePage.expectWeAreOnCorrectPage("Electronics", "/electronics", "Demo Web Shop. Electronics");
+            await basePage.expectWeAreOnCorrectPage("Electronics", "/electronics", "Demo Web Shop. Electronics");
         
         }); 
     });
@@ -65,7 +69,7 @@ test.describe('Menu Positive Scenarios', ()=>{
         });
 
         await test.step("Expect Heading, Url, Title", async()=>{
-            await homePage.expectWeAreOnCorrectPage("Apparel & Shoes", "/apparel-shoes", "Demo Web Shop. Apparel & Shoes");
+            await basePage.expectWeAreOnCorrectPage("Apparel & Shoes", "/apparel-shoes", "Demo Web Shop. Apparel & Shoes");
         });
     });
 
@@ -78,7 +82,7 @@ test.describe('Menu Positive Scenarios', ()=>{
         });
 
         await test.step("Expect Heading, Url, Title", async()=>{
-            await homePage.expectWeAreOnCorrectPage('Digital downloads','/digital-downloads', 'Demo Web Shop. Digital downloads' );
+            await basePage.expectWeAreOnCorrectPage('Digital downloads','/digital-downloads', 'Demo Web Shop. Digital downloads' );
         });
     });
 
@@ -91,7 +95,7 @@ test.describe('Menu Positive Scenarios', ()=>{
         });
 
        await test.step("Expect Heading, Url, Title", async()=>{
-            await homePage.expectWeAreOnCorrectPage("Jewelry", "/jewelry", "Demo Web Shop. Jewelry" );
+            await basePage.expectWeAreOnCorrectPage("Jewelry", "/jewelry", "Demo Web Shop. Jewelry" );
         });
     });
     
@@ -104,7 +108,7 @@ test.describe('Menu Positive Scenarios', ()=>{
         });
 
         await  test.step("Expect Heading, Url, Title", async()=>{
-            await homePage.expectWeAreOnCorrectPage("Gift Cards", "/gift-cards", "Demo Web Shop. Gift Cards");
+            await basePage.expectWeAreOnCorrectPage("Gift Cards", "/gift-cards", "Demo Web Shop. Gift Cards");
 
         });
     });
@@ -122,7 +126,7 @@ test.describe('Menu Positive Scenarios', ()=>{
         });
 
         await test.step("Checking Desktops page", async()=>{
-            await homePage.expectWeAreOnCorrectPage('Desktops', '/desktops', 'Demo Web Shop. Desktops' );
+            await basePage.expectWeAreOnCorrectPage('Desktops', '/desktops', 'Demo Web Shop. Desktops' );
         });
     });
 
@@ -138,7 +142,7 @@ test.describe('Menu Positive Scenarios', ()=>{
         });
 
         await test.step("Checking Notebooks page", async()=>{
-            await homePage.expectWeAreOnCorrectPage('Notebooks', '/notebooks', 'Demo Web Shop. Notebooks');
+            await basePage.expectWeAreOnCorrectPage('Notebooks', '/notebooks', 'Demo Web Shop. Notebooks');
         });     
     });
 
@@ -155,7 +159,7 @@ test.describe('Menu Positive Scenarios', ()=>{
         });
 
         await test.step("Checking Accessories page", async()=>{
-            await homePage.expectWeAreOnCorrectPage('Accessories', '/accessories', 'Demo Web Shop. Accessories');
+            await basePage.expectWeAreOnCorrectPage('Accessories', '/accessories', 'Demo Web Shop. Accessories');
         }); 
     });
 
@@ -171,7 +175,7 @@ test.describe('Menu Positive Scenarios', ()=>{
         });
 
          await test.step("Checking Camera, photo page", async()=>{
-            await homePage.expectWeAreOnCorrectPage('Camera, photo', '/camera-photo', 'Demo Web Shop. Camera, photo');
+            await basePage.expectWeAreOnCorrectPage('Camera, photo', '/camera-photo', 'Demo Web Shop. Camera, photo');
         });
     });
 
@@ -188,7 +192,7 @@ test.describe('Menu Positive Scenarios', ()=>{
         });
 
         await test.step("Checking Cell phones page", async()=>{
-            await homePage.expectWeAreOnCorrectPage('Cell phones', '/cell-phones', 'Demo Web Shop. Cell phones');
+            await basePage.expectWeAreOnCorrectPage('Cell phones', '/cell-phones', 'Demo Web Shop. Cell phones');
         });     
     });
 
@@ -197,9 +201,11 @@ test.describe('Menu Positive Scenarios', ()=>{
 
 test.describe("Menu Negative Scenarios", ()=>{
   let homePage:HomePage;
+  let basePage:BasePage;
 
 test.beforeEach(async({page})=>{
   homePage = new HomePage(page);
+  basePage = new BasePage(page);
     await homePage.open();
     });
 
