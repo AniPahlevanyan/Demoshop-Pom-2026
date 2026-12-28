@@ -1,4 +1,7 @@
-# Demoshop — Playwright POM Suite
+
+[![Playwright Tests](https://github.com/AniPahlevanyan/Demoshop-Pom-2026/actions/workflows/playwright.yml/badge.svg)](https://github.com/AniPahlevanyan/Demoshop-Pom-2026/actions/workflows/playwright.yml)
+
+# Demoshop POM — UI Test Suite# Demoshop — Playwright POM Suite
 
 UI test suite for demowebshop.tricentis.com, built with Playwright and
 TypeScript using the Page Object Model.
