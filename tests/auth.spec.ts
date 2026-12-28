@@ -11,15 +11,12 @@ const LOGIN_URL = `${BASE_URL}/login`;
 const ACCOUNT_PAGE = `${BASE_URL}/customer/info`
 
 const VALID_USER = {
-    email : "anitestingss@gmail.com",
-    password : "Krasotka888#",
-}
+    email: process.env.TEST_EMAIL!,
+    password: process.env.TEST_PASSWORD!,
+};
 
 
-const VALID_USER2 = {
-    email : "ANITESTINGSS@gmail.com",
-    password : "Krasotka888#",
-}
+
 
 const SELECTORS = {
 
@@ -98,7 +95,7 @@ test.describe('Positive Scenarios', ()=>{
     test('P06 | login with valid credentials', async({page})=>{
 
         await test.step("Login with valid credentials",async()=>{
-            await loginAs(page, "anitestingss@gmail.com", "Krasotka888#");
+            await loginAs(page, VALID_USER.email, VALID_USER.password);
         });
 
         await test.step("Expect Login is successful",async()=>{
@@ -111,7 +108,7 @@ test.describe('Positive Scenarios', ()=>{
     test('P07 | Log out', async({page})=> {
 
         await test.step("Login", async()=>{
-            await loginAs(page,"anitestingss@gmail.com", "Krasotka888#", );
+            await loginAs(page,VALID_USER.email, VALID_USER.password );
        
         });
 
@@ -128,7 +125,7 @@ test.describe('Positive Scenarios', ()=>{
     test('P-08 | Second login is succesful', async({page})=> {
 
         await test.step("First login", async()=>{
-            await loginAs(page, "anitestingss@gmail.com", "Krasotka888#");
+            await loginAs(page, VALID_USER.email, VALID_USER.password);
         });
 
         await test.step("Log out", async()=>{
@@ -141,7 +138,7 @@ test.describe('Positive Scenarios', ()=>{
 
         await test.step("Second Login", async()=>{
             await loginPage.open();
-            await loginAs(page,"anitestingss@gmail.com", "Krasotka888#", );
+            await loginAs(page,VALID_USER.email, VALID_USER.password );
        
         });
 
@@ -289,17 +286,16 @@ test.describe('Negative Scenarios', ()=>{
 
 
     test('N-010 | Valid Email with uppercase characters', async({page})=>{
-        const emailInUppercase = VALID_USER2.email.toUpperCase();
+    const emailInUppercase = VALID_USER.email.toUpperCase();
 
-        await test.step("Login with uppercase email", async()=>{
-            await loginAs(page, emailInUppercase, VALID_USER2.password);
-        });
-
-        await test.step("expect login is successful", async()=>{
-             await loginPage.expectLoginIsSuccessful();
-        });
-  
+    await test.step("Login with uppercase email", async()=>{
+        await loginAs(page, emailInUppercase, VALID_USER.password);
     });
+
+    await test.step("expect login is successful", async()=>{
+         await loginPage.expectLoginIsSuccessful();
+    });
+});
 
 
     test('N-011 | An unauthorized user cannot access the account directly.', async({page})=>{
