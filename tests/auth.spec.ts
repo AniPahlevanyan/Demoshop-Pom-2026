@@ -20,13 +20,13 @@ const VALID_USER = {
 
 const SELECTORS = {
 
-    emailInput : '#Email',
+    //emailInput : '#Email',
     passwordInput : '#Password',
-    loginButton: 'input.login-button',
-    heading : '.page-title h1',
+    // loginButton: 'input.login-button',
+    //heading : '.page-title h1',
     rememberMeCheck : '#RememberMe',
     registerButton: 'input.register-button',
-    header : '.header',
+    //header : '.header',
     logoutLink : '.ico-logout',
     validationError: '.validation-summary-errors',
     emailValidationError: '.field-validation-error'
@@ -53,18 +53,7 @@ test.describe('Positive Scenarios', ()=>{
 
     
     test('P02 | Login form contains all required fields', async({page})=> {
-
-        await test.step("Login, password and email input should be visible", async()=>{
-            await expect(page.locator(SELECTORS.emailInput), "email should be visible").toBeVisible();
-            await expect(page.locator(SELECTORS.passwordInput), 'password should be visible').toBeVisible();
-            await expect(page.locator(SELECTORS.loginButton), "login button should be visible").toBeVisible();
-        });
-
-        await test.step("Login, password and email input should be enabled", async()=>{
-            await expect(page.locator(SELECTORS.emailInput), "emailInput should be enabled").toBeEnabled();
-            await expect(page.locator(SELECTORS.passwordInput), "passwordInput should be enabled").toBeEnabled();
-            await expect(page.locator(SELECTORS.loginButton), "LoginButton should be enabled").toBeEnabled();
-        });
+        await loginPage.expectRequiredFieldsVisibleAndEnable();
     });
 
 
@@ -77,8 +66,6 @@ test.describe('Positive Scenarios', ()=>{
 
     test('P04 | "Forgot Password" link redirects to "Password recovery" page', async({page}) => {
         await page.getByRole("link", {name:'Forgot password?'}).click();
-        //await expect(page).toHaveURL("https://demowebshop.tricentis.com/passwordrecovery");
-       // await expect(page.getByRole("heading",{name:"Password recovery"})).toBeVisible();
         await basePage.expectWeAreOnCorrectPage("Password recovery", "/passwordrecovery", "Demo Web Shop. Password Recovery");
         
     });

@@ -11,19 +11,24 @@ const LOGIN_URL = `${BASE_URL}/login`;
 
 export class LoginPage {
     private page: Page;
-    private locator_header:Locator;
+    //private locator_header:Locator;
     private locator_logoutLink:Locator;
     private locator_validationError:Locator;
-    private locator_emailValidationError:Locator
-    
+    private locator_emailValidationError:Locator;
+    private locator_header:Locator;
+    private locator_emailInput:Locator;
+    private locator_passwordInput: Locator;
+    private locator_loginButton: Locator
 
-    constructor(page: Page) {
+    constructor(page: Page  ) {
         this.page = page;
         this.locator_header = page.locator('.header');
         this.locator_logoutLink = page.locator('.ico-logout');
         this.locator_validationError = page.locator('.validation-summary-errors');
         this.locator_emailValidationError = page.locator('.field-validation-error');
-       
+        this.locator_emailInput = page.locator("#Email");
+        this.locator_passwordInput = page.locator('#Password');
+        this.locator_loginButton = page.locator('input.login-button');
     }
 
 
@@ -51,5 +56,18 @@ export class LoginPage {
     async expectInvalidEmail(emailError:string){
         await expect(this.locator_emailValidationError).toContainText(emailError);
         await expect(this.page).toHaveURL(LOGIN_URL);
+    }
+    async expectRequiredFieldsVisibleAndEnable(){
+        
+        await expect(this.locator_emailInput, "email should be visible").toBeVisible();
+        await expect(this.locator_passwordInput, 'password should be visible').toBeVisible();
+        await expect(this.locator_loginButton, "login button should be visible").toBeVisible();
+        
+
+       
+        await expect(this.locator_emailInput, "emailInput should be enabled").toBeEnabled();
+        await expect(this.locator_passwordInput, "passwordInput should be enabled").toBeEnabled();
+        await expect(this.locator_loginButton, "LoginButton should be enabled").toBeEnabled();
+        
     }
 }

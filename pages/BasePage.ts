@@ -2,8 +2,8 @@ import {expect, Page} from "@playwright/test";
 const Base_URL = "https://demowebshop.tricentis.com";
 
 export class BasePage{
-    private page:Page;
-    constructor(page:Page){
+    //private page:Page;
+    constructor(private page:Page){
         this.page = page;
     }
 
