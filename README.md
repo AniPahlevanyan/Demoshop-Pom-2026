@@ -16,4 +16,6 @@ logout.
 Page objects hold locators and actions; tests are structured with
 `test.step` so a failure reports which step broke.
 
+The suite runs on every push via GitHub Actions, with credentials supplied through repository secrets.
+
 Run with npx playwright test
